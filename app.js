@@ -17,7 +17,7 @@ async function init() {
     const response = await fetch('data.json');
     appData = await response.json();
     
-    renderDistrictStats();
+    renderBlocksList();
     renderSampleQuestions();
   } catch (error) {
     console.error('Error loading data:', error);
@@ -26,91 +26,21 @@ async function init() {
 }
 
 
-// Render district statistics
-function renderDistrictStats() {
-  const statsContainer = document.getElementById('districtStats');
-  const stats = appData.district.stats;
+// Render blocks list in sidebar
+function renderBlocksList() {
+  const blocksListContainer = document.getElementById('blocksList');
+  const blocks = appData.blocks;
   
-  const statsHTML = `
-    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 mb-4">
-      <h3 class="text-lg font-semibold text-blue-900 mb-2">${appData.district.name} District</h3>
-      <p class="text-sm text-blue-700">Role: ${appData.district.role}</p>
-    </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="stat-card bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-4 border border-indigo-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-indigo-600 font-medium">Number of Blocks</p>
-            <p class="text-3xl font-bold text-indigo-900 mt-1">${stats.numberOfBlocks}</p>
-          </div>
-          <div class="bg-indigo-200 rounded-full p-3">
-            <svg class="w-8 h-8 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-card bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border border-green-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-green-600 font-medium">Total FRUs</p>
-            <p class="text-3xl font-bold text-green-900 mt-1">${stats.totalFRUs}</p>
-          </div>
-          <div class="bg-green-200 rounded-full p-3">
-            <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-card bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg p-4 border border-emerald-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-emerald-600 font-medium">Functional FRUs</p>
-            <p class="text-3xl font-bold text-emerald-900 mt-1">${stats.totalFunctionalFRUs}</p>
-          </div>
-          <div class="bg-emerald-200 rounded-full p-3">
-            <svg class="w-8 h-8 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-card bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-4 border border-red-200">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-red-600 font-medium">Non-Functional FRUs</p>
-            <p class="text-3xl font-bold text-red-900 mt-1">${stats.totalNonFunctionalFRUs}</p>
-          </div>
-          <div class="bg-red-200 rounded-full p-3">
-            <svg class="w-8 h-8 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-card bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg p-4 border border-amber-200 md:col-span-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-amber-600 font-medium">Functional FRUs with 0 Night C-Sections</p>
-            <p class="text-3xl font-bold text-amber-900 mt-1">${stats.functionalFRUsWithZeroNightCSections}</p>
-          </div>
-          <div class="bg-amber-200 rounded-full p-3">
-            <svg class="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  const blocksHTML = blocks.map(blockName => `
+    <button 
+      class="px-3 py-1.5 rounded-md bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition-all duration-150 shadow-sm hover:shadow-md"
+      onclick="handleBlockClick('${blockName}')"
+    >
+      ${blockName}
+    </button>
+  `).join('');
   
-  statsContainer.innerHTML = statsHTML;
+  blocksListContainer.innerHTML = blocksHTML;
 }
 
 // Render sample questions
@@ -343,37 +273,10 @@ function removeLoading() {
   }
 }
 
-// Show blocks and suggested questions
+// Show suggested questions after answer
 function showBlocksAndSuggestions() {
-  const chatMessages = document.getElementById('chatMessages');
-  
-  // All blocks are now simple strings
-  const blocks = appData.blocks;
-  
-  const blocksDiv = document.createElement('div');
-  blocksDiv.className = 'chat-message my-4';
-  blocksDiv.innerHTML = `
-    <div class="w-full">
-      <p class="text-sm text-gray-600 font-medium mb-2">Explore by Block:</p>
-      <div class="flex flex-wrap gap-2">
-        ${blocks.map(blockName => `
-          <button 
-            class="block-chip bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-600"
-            onclick="handleBlockClick('${blockName}')"
-          >
-            ${blockName}
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `;
-  
-  chatMessages.appendChild(blocksDiv);
-  
-  // Show suggested questions
+  // Blocks are now in the sidebar, so just show suggested questions
   showSuggestedQuestions();
-  
-  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 // Show suggested questions
