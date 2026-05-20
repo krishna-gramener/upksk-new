@@ -1,0 +1,71 @@
+{
+  "district": {
+    "name": "Mirzapur",
+    "role": "Chief Medical Officer",
+    "stats": {
+      "numberOfBlocks": 13,
+      "totalFRUs": 13,
+      "totalFunctionalFRUs": 3,
+      "totalNonFunctionalFRUs": 10,
+      "functionalFRUsWithZeroNightCSections": 2
+    }
+  },
+  "blocks": [
+    "Jamalpur",
+    "Lalganj",
+    "Marihan",
+    "Pahari",
+    "Hallia",
+    "Kon",
+    "Majhawan",
+    "Chhanvey",
+    "Sikandra",
+    "Narayanpur",
+    "Rajgarh",
+    "Chunar",
+    "Mirzapur Sadar"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "text": "Which Functional FRUs reported zero night C-sections for 3 or more consecutive months?",
+      "active": true,
+      "data": [
+        {
+          "facility_code": "fc1000",
+          "facility": "chc chunar",
+          "district": "mirzapur",
+          "block": "narainpur",
+          "facility_type": "chc",
+          "consecutive_months_zero_night": 3
+        },
+        {
+          "facility_code": "fc999",
+          "facility": "chc kachhawan",
+          "district": "mirzapur",
+          "block": "majhawa",
+          "facility_type": "chc",
+          "consecutive_months_zero_night": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "High delivery load FRUs but low c-section rate",
+      "active": false,
+      "data": []
+    },
+    {
+      "id": 3,
+      "text": "Which districts have high newborn case based referral rates (>30%) despite having NBSU?",
+      "active": false,
+      "data": []
+    }
+  ],
+  "suggestedQuestions": [
+    "What is the average delivery rate across functional FRUs?",
+    "Which blocks need immediate attention for FRU functionality?",
+    "What are the trends in C-section rates over the past 6 months?",
+    "How can we improve night-time surgical capacity?"
+  ]
+}
